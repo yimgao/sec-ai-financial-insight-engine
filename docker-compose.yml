@@ -1,0 +1,22 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: sec-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: sec_user
+      POSTGRES_PASSWORD: sec_password
+      POSTGRES_DB: sec_ai_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: sec-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  pgdata:
